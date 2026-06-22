@@ -57,9 +57,13 @@ class ClaudeAPIClient:
             Tuple of (success, error_message)
         """
         try:
-            # Simple test call to verify API access
+            # Simple test call to verify API access.
+            # Atlas fork patch (#548): upstream pinned the retired
+            # claude-3-5-haiku-20241022, which 404s and degrades the scan.
+            # Re-point to a current Haiku. Revert to upstream when
+            # anthropics/claude-code-security-review#114 lands.
             self.client.messages.create(
-                model="claude-3-5-haiku-20241022",
+                model="claude-haiku-4-5-20251001",
                 max_tokens=10,
                 messages=[{"role": "user", "content": "Hello"}],
                 timeout=10
